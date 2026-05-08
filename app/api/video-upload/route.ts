@@ -1,9 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { v2 as cloudinary } from "cloudinary";
 import { auth } from "@clerk/nextjs/server";
-import { PrismaClient } from "@prisma/client";
-
-const prisma = new PrismaClient();
+import { prisma } from "@/lib/prisma";
 
 // Configuration
 cloudinary.config({
@@ -67,7 +65,7 @@ export async function POST(request: NextRequest) {
             folder: "video-uploads",
             transformation: [{ quality: "auto", fetch_format: "mp4" }],
           },
-          (error, result) => {
+          (error: any, result: any) => {
             if (error) reject(error);
             else resolve(result as CloudinaryUploadResult);
           },
@@ -91,7 +89,5 @@ export async function POST(request: NextRequest) {
     const errorMessage =
       error instanceof Error ? error.message : "Upload video failed";
     return NextResponse.json({ error: errorMessage }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }

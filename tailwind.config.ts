@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-const config: Config = {
+const config: Config & { daisyui?: { themes: string[] } } = {
     darkMode: "class",
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
