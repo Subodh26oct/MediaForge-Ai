@@ -5,7 +5,8 @@ const isPublicRoute = createRouteMatcher([
     "/sign-in",
     "/sign-up",
     "/",
-    "/home"
+    "/home",
+    "/collaborate"
 ])
 const isPublicApiRoute = createRouteMatcher([
     "/api/videos"

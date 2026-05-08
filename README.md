@@ -6,6 +6,7 @@ An innovative AI-powered media generation and sharing SaaS platform built with m
 
 - 🎥 **Video & Image Upload** – Seamless media upload capabilities
 - 🤖 **AI-Powered Processing** – Intelligent media generation and transformation
+- ✨ **AI Image Enhancer** – Restore and upscale images instantly
 - 👥 **User Authentication** – Secure auth via Clerk
 - 📱 **Social Sharing** – Share your creations instantly
 - 🎨 **Beautiful UI** – Responsive design with Tailwind CSS

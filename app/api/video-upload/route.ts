@@ -19,7 +19,11 @@ interface CloudinaryUploadResult {
 
 export async function POST(request: NextRequest) {
   try {
-    //todo to check user
+    // Check if user is authenticated
+    const { userId } = await auth();
+    if (!userId) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
 
     if (
       !process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ||
@@ -62,7 +66,7 @@ export async function POST(request: NextRequest) {
         const uploadStream = cloudinary.uploader.upload_stream(
           {
             resource_type: "video",
-            folder: "video-uploads",
+            folder: "MediaForge_cloudinary/videos-upload",
             transformation: [{ quality: "auto", fetch_format: "mp4" }],
           },
           (error: any, result: any) => {

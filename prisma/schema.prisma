@@ -1,9 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
     provider = "prisma-client-js"
 }
@@ -25,3 +22,24 @@ model Video {
     createdAt      DateTime @default(now())
     updatedAt      DateTime @updatedAt
 }
+
+model BackgroundRemoval {
+    id           String   @id @default(cuid())
+    publicId     String
+    originalUrl  String
+    processedUrl String
+    fileName     String
+    createdAt    DateTime @default(now())
+    updatedAt    DateTime @updatedAt
+}
+
+model ImageEnhancement {
+    id           String   @id @default(cuid())
+    publicId     String
+    originalUrl  String
+    enhancedUrl  String
+    fileName     String
+    createdAt    DateTime @default(now())
+    updatedAt    DateTime @updatedAt
+}
+

@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@clerk/nextjs": "^7.2.9",
+    "@clerk/themes": "^2.4.57",
     "@prisma/adapter-neon": "^7.8.0",
     "@prisma/client": "^6.19.3",
     "@tailwindcss/postcss": "^4.2.4",
